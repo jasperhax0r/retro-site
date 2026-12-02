@@ -1,0 +1,20 @@
+# Site-wide settings
+title: "STK Retro Lab"
+tagline: "Hardware and software for 8‑bit and early PC machines"
+url: "https://retro.stkgaming.us"
+author: "Jasper"
+github: "https://github.com/jasperhax0r"
+intro: >
+  Replacement keyboards, video adapters, drive emulators, sound cards and
+  software for the vintage computers on my bench: a Kaypro 10, a Compaq
+  Portable, an Apple IIe, a TRS-80 Color Computer 2 and a Picocomputer RP6502.
+  Everything here is open source. The blog covers how each project started,
+  what went wrong, and how it got fixed.
+
+# Machine labels and the accent colour used for their tags
+machines:
+  kaypro10:  { name: "Kaypro 10",        color: "#5cf28a" }
+  compaq:    { name: "Compaq Portable",  color: "#ff5a4e" }
+  apple2e:   { name: "Apple IIe",        color: "#ffb43a" }
+  coco2:     { name: "TRS-80 CoCo 2",    color: "#6fb6ff" }
+  rp6502:    { name: "RP6502",           color: "#c792ff" }
