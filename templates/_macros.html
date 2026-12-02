@@ -1,0 +1,36 @@
+{% macro machine_tag(info) -%}
+<span class="mtag" style="--m:{{ info.color }}">{{ info.name }}</span>
+{%- endmacro %}
+
+{% macro status(s) -%}
+{% set l = s|lower %}
+<span class="status {% if l.startswith('working') %}ok{% elif 'known' in l or 'beta' in l or 'experimental' in l %}warn{% else %}wip{% endif %}">{{ s }}</span>
+{%- endmacro %}
+
+{% macro project_row(p, u) -%}
+<article class="prow">
+  <div class="prow-main">
+    <h3><a href="{{ u(p.url) }}">{{ p.title }}</a></h3>
+    <p>{{ p.summary }}</p>
+  </div>
+  <div class="prow-meta">
+    {{ status(p.status) }}
+    <span class="kind">{{ p.kind }}</span>
+    <span class="links">
+      <a href="{{ u(p.url) }}">Details</a>
+      {% if p.repo %}<a href="{{ p.repo }}" class="repo">Source</a>{% else %}<span class="soon">Source soon</span>{% endif %}
+    </span>
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro post_row(post, u) -%}
+<article class="brow">
+  <time datetime="{{ post.date.isoformat() }}">{{ post.date.strftime('%b %d') }}<small>{{ post.date.year }}</small></time>
+  <div>
+    <h3><a href="{{ u(post.url) }}">{{ post.title }}</a></h3>
+    {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
+    <p class="chips">{% for p in post.project_refs %}<a class="chip" href="{{ u(p.url) }}" style="--m:{{ p.machine_info.color }}">{{ p.title.split(' — ')[0] }}</a>{% endfor %}<span class="mins">{{ post.minutes }} min read</span></p>
+  </div>
+</article>
+{%- endmacro %}

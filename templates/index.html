@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import project_row, post_row %}
+{% block main %}
+<section class="hero">
+  <div class="wrap">
+    <h1>{{ site.tagline }}</h1>
+    <p class="lead">{{ site.intro }}</p>
+  </div>
+  <div class="wrap shelf-wrap">
+    {% include "_shelf.svg" %}
+    <nav class="mlist" aria-label="Machines">{% for g in groups %}<a href="#{{ g.key }}" style="--m:{{ g.info.color }}">{{ g.info.name }}</a>{% endfor %}</nav>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Projects</h2><a href="{{ u('/projects/') }}">All {{ projects|length }} projects</a></div>
+    {% for g in groups %}
+    <div class="group" id="{{ g.key }}">
+      <h3 class="ghead"><span class="sw" style="--m:{{ g.info.color }}"></span>{{ g.info.name }}</h3>
+      {% for p in g.projects %}{{ project_row(p, u) }}{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="sec-head"><h2>From the blog</h2><a href="{{ u('/blog/') }}">All posts</a></div>
+    {% for post in posts %}{{ post_row(post, u) }}{% else %}<p>No posts yet.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import machine_tag, status, post_row %}
+{% block main %}
+<section class="band page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="{{ u('/projects/') }}">Projects</a> / <a href="{{ u('/projects/#' ~ project.machine) }}">{{ project.machine_info.name }}</a></p>
+    <h1>{{ project.title }}</h1>
+    <p class="lead">{{ project.summary }}</p>
+    <p class="meta-line">{{ machine_tag(project.machine_info) }} {{ status(project.status) }} <span class="kind">{{ project.kind }}</span></p>
+    <p class="actions">
+      {% if project.repo %}<a class="btn" href="{{ project.repo }}">View source on GitHub</a>{% else %}<span class="btn off">Repository coming soon</span>{% endif %}
+      {% if project.posts %}<a class="btn ghost" href="#log">Build log ({{ project.posts|length }})</a>{% endif %}
+    </p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap pgrid">
+    <div class="prose">
+      {% if project.html %}{{ project.html|safe }}{% else %}<p class="empty">The write-up for this project is still to come. Check the blog or the repository for progress.</p>{% endif %}
+    </div>
+    {% if project.specs %}
+    <aside class="specs">
+      <h2>At a glance</h2>
+      <dl>{% for k, v in project.specs %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl>
+    </aside>
+    {% endif %}
+  </div>
+</section>
+{% if project.posts %}
+<section class="band alt" id="log">
+  <div class="wrap">
+    <h2>Build log</h2>
+    {% for post in project.posts %}{{ post_row(post, u) }}{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

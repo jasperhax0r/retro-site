@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import project_row %}
+{% block main %}
+<section class="band page-head">
+  <div class="wrap">
+    <h1>Projects</h1>
+    <p class="lead">Grouped by the machine each one was built for. Every project links to its source on GitHub, or will once the repository is published.</p>
+    <nav class="jump" aria-label="Machines">{% for g in groups %}<a href="#{{ g.key }}" style="--m:{{ g.info.color }}">{{ g.info.name }} <small>{{ g.projects|length }}</small></a>{% endfor %}</nav>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    {% for g in groups %}
+    <div class="group" id="{{ g.key }}">
+      <h2 class="ghead"><span class="sw" style="--m:{{ g.info.color }}"></span>{{ g.info.name }}</h2>
+      {% for p in g.projects %}{{ project_row(p, u) }}{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

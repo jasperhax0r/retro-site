@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block main %}
+<article>
+  <header class="band page-head">
+    <div class="wrap narrow">
+      <p class="crumbs"><a href="{{ u('/blog/') }}">Blog</a></p>
+      <h1>{{ post.title }}</h1>
+      <p class="meta-line"><time datetime="{{ post.date.isoformat() }}">{{ post.date.strftime('%B %-d, %Y') }}</time> · {{ post.minutes }} min read
+      {% for p in post.project_refs %}<a class="chip" href="{{ u(p.url) }}" style="--m:{{ p.machine_info.color }}">{{ p.title.split(' — ')[0] }}</a>{% endfor %}</p>
+    </div>
+  </header>
+  <div class="band">
+    <div class="wrap narrow prose">{{ post.html|safe }}</div>
+  </div>
+</article>
+<nav class="band alt pager">
+  <div class="wrap narrow pager-in">
+    {% if older %}<a href="{{ u(older.url) }}"><small>Older</small>{{ older.title }}</a>{% else %}<span></span>{% endif %}
+    {% if newer %}<a href="{{ u(newer.url) }}" class="r"><small>Newer</small>{{ newer.title }}</a>{% endif %}
+  </div>
+</nav>
+{% endblock %}

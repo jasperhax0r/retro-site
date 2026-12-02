@@ -1,0 +1,94 @@
+<svg class="shelf" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="shelf-t">
+  <title id="shelf-t">The machines on the bench: Kaypro 10, Compaq Portable, Apple IIe, TRS-80 CoCo 2 and Picocomputer RP6502</title>
+  <defs>
+    <linearGradient id="g-scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2414"/><stop offset="1" stop-color="#03110a"/></linearGradient>
+    <g id="key"><rect width="13" height="9" rx="2" class="c-key"/></g>
+  </defs>
+  <rect x="0" y="262" width="1200" height="10" class="c-bench"/>
+  <rect x="0" y="272" width="1200" height="28" class="c-bench-lo"/>
+
+  <!-- Kaypro 10 -->
+  <a href="{{ u('/projects/#kaypro10') }}" class="mach">
+    <ellipse cx="135" cy="262" rx="125" ry="7" class="c-shadow"/>
+    <rect x="22" y="92" width="226" height="150" rx="6" class="c-kay"/>
+    <rect x="22" y="92" width="226" height="10" rx="5" class="c-kay-hi"/>
+    <rect x="36" y="110" width="118" height="96" rx="8" class="c-bezel"/>
+    <rect x="44" y="118" width="102" height="80" rx="10" fill="url(#g-scr)"/>
+    <g class="c-phos">
+      <rect x="54" y="132" width="36" height="5"/><rect x="54" y="144" width="58" height="5"/>
+      <rect x="54" y="156" width="46" height="5"/><rect x="54" y="168" width="10" height="5"/>
+      <rect x="66" y="168" width="6" height="5" class="blink"/>
+    </g>
+    <rect x="168" y="118" width="66" height="22" rx="3" class="c-bezel"/>
+    <rect x="174" y="127" width="54" height="4" rx="2" class="c-slot"/>
+    <text x="170" y="196" class="c-badge">KAYPRO</text>
+    <rect x="30" y="230" width="210" height="24" rx="4" class="c-kay-lo"/>
+    <g>{% for r in range(2) %}{% for i in range(13 - r) %}<use href="#key" x="{{ 38 + i*15 + r*7 }}" y="{{ 233 + r*10 }}"/>{% endfor %}{% endfor %}</g>
+    <text x="135" y="292" class="lbl">Kaypro 10</text>
+  </a>
+
+  <!-- Compaq Portable -->
+  <a href="{{ u('/projects/#compaq') }}" class="mach">
+    <ellipse cx="380" cy="262" rx="105" ry="7" class="c-shadow"/>
+    <rect x="352" y="56" width="56" height="12" rx="6" class="c-dark"/>
+    <rect x="282" y="66" width="196" height="194" rx="6" class="c-beige"/>
+    <rect x="282" y="66" width="196" height="10" rx="5" class="c-beige-hi"/>
+    <rect x="296" y="86" width="104" height="86" rx="6" class="c-bezel"/>
+    <rect x="304" y="94" width="88" height="70" rx="9" fill="url(#g-scr)"/>
+    <g class="c-phos"><rect x="314" y="106" width="28" height="4"/><rect x="314" y="116" width="50" height="4"/><rect x="314" y="126" width="6" height="4" class="blink"/></g>
+    <rect x="410" y="90" width="56" height="36" rx="3" class="c-face"/>
+    <rect x="416" y="104" width="44" height="4" rx="2" class="c-slot"/>
+    <rect x="410" y="132" width="56" height="36" rx="3" class="c-face"/>
+    <rect x="416" y="146" width="44" height="4" rx="2" class="c-slot"/>
+    <rect x="296" y="186" width="170" height="60" rx="4" class="c-face"/>
+    <g>{% for r in range(3) %}{% for i in range(10) %}<use href="#key" x="{{ 304 + i*16 + r*3 }}" y="{{ 194 + r*15 }}"/>{% endfor %}{% endfor %}</g>
+    <text x="380" y="292" class="lbl">Compaq Portable</text>
+  </a>
+
+  <!-- Apple IIe -->
+  <a href="{{ u('/projects/#apple2e') }}" class="mach">
+    <ellipse cx="615" cy="262" rx="110" ry="7" class="c-shadow"/>
+    <rect x="545" y="52" width="140" height="112" rx="8" class="c-beige"/>
+    <rect x="557" y="62" width="116" height="88" rx="10" class="c-bezel"/>
+    <rect x="565" y="70" width="100" height="72" rx="12" fill="url(#g-scr)"/>
+    <g class="c-phos"><rect x="575" y="84" width="22" height="4"/><rect x="575" y="94" width="8" height="4"/><rect x="585" y="94" width="5" height="4" class="blink"/></g>
+    <rect x="560" y="164" width="110" height="20" class="c-beige-lo"/>
+    <path d="M512 258 L530 186 H700 L718 258 Z" class="c-beige"/>
+    <path d="M530 186 H700 L702 194 H528 Z" class="c-beige-hi"/>
+    <path d="M532 204 H698 L708 250 H522 Z" class="c-face"/>
+    <g>{% for r in range(3) %}{% for i in range(11) %}<use href="#key" x="{{ 534 + i*15 - r*3 }}" y="{{ 210 + r*13 }}"/>{% endfor %}{% endfor %}</g>
+    <g class="apple"><rect x="604" y="192" width="4" height="2" fill="#5fb84a"/><rect x="604" y="194" width="4" height="2" fill="#f6b521"/><rect x="604" y="196" width="4" height="2" fill="#e0412f"/><rect x="604" y="198" width="4" height="2" fill="#4c7fd1"/></g>
+    <text x="615" y="292" class="lbl">Apple IIe</text>
+  </a>
+
+  <!-- TRS-80 CoCo 2 -->
+  <a href="{{ u('/projects/#coco2') }}" class="mach">
+    <ellipse cx="840" cy="262" rx="100" ry="7" class="c-shadow"/>
+    <path d="M748 258 L762 196 H918 L932 258 Z" class="c-coco"/>
+    <path d="M762 196 H918 L920 204 H760 Z" class="c-coco-hi"/>
+    <rect x="768" y="206" width="144" height="7" class="c-dark"/>
+    <text x="772" y="212" class="c-cocotxt">TANDY</text>
+    <path d="M766 218 H914 L922 252 H758 Z" class="c-face"/>
+    <g>{% for r in range(2) %}{% for i in range(9) %}<use href="#key" x="{{ 770 + i*16 + r*4 }}" y="{{ 224 + r*13 }}"/>{% endfor %}{% endfor %}</g>
+    <rect x="896" y="182" width="24" height="16" rx="2" class="c-dark"/>
+    <rect x="900" y="186" width="16" height="3" class="c-slot"/>
+    <text x="840" y="292" class="lbl">TRS-80 CoCo 2</text>
+  </a>
+
+  <!-- RP6502 -->
+  <a href="{{ u('/projects/#rp6502') }}" class="mach">
+    <ellipse cx="1068" cy="262" rx="112" ry="7" class="c-shadow"/>
+    <rect x="964" y="210" width="10" height="46" class="c-stand"/><rect x="1162" y="210" width="10" height="46" class="c-stand"/>
+    <path d="M958 214 L978 190 H1182 L1162 214 Z" class="c-pcb-hi"/>
+    <rect x="958" y="214" width="204" height="8" class="c-pcb"/>
+    <g class="c-chip">
+      <path d="M990 206 L996 196 H1052 L1046 206 Z"/>
+      <path d="M1060 206 L1064 198 H1092 L1088 206 Z"/>
+      <path d="M1100 206 L1104 198 H1132 L1128 206 Z"/>
+    </g>
+    <path d="M1140 206 L1146 196 H1172 L1166 206 Z" class="c-pico"/>
+    <g class="c-pins">{% for i in range(9) %}<rect x="{{ 993 + i*6 }}" y="206" width="2" height="3"/>{% endfor %}</g>
+    <circle cx="1166" cy="194" r="2.2" class="c-led"/>
+    <text x="1068" y="292" class="lbl">RP6502</text>
+  </a>
+</svg>

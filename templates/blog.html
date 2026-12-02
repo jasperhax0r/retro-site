@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import post_row %}
+{% block main %}
+<section class="band page-head">
+  <div class="wrap">
+    <h1>Blog</h1>
+    <p class="lead">How each project started, what broke along the way, and what fixed it.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    {% for post in posts %}{{ post_row(post, u) }}{% else %}<p>No posts yet.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}
